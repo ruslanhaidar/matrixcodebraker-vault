@@ -21,12 +21,8 @@ Toda skill, ramo, sugestão. Se não tira peso do seu cérebro nem te devolve te
 ### Pré-requisitos
 
 1. **[Claude Code](https://claude.com/claude-code)** instalado e logado
-2. **MarkItDown** (1 linha no terminal, opcional mas recomendado):
-   ```bash
-   pip install "markitdown[all]"
-   ```
-   → permite eu ler PDF, Word, PowerPoint, Excel, imagem, áudio que você mandar
-3. **Python 3.10+** (se ainda não tiver, instalar de [python.org/downloads](https://python.org/downloads))
+
+Só isso. Python e MarkItDown (que me permitem ler PDF, Word, PowerPoint, Excel, imagem e áudio) são instalados **pela própria conversa** durante o `/desabrochar` quando necessário — você não precisa instalar nada manualmente.
 
 ### Instalação
 
@@ -151,7 +147,7 @@ Ramos vivem em `core/ramos/<ramo>/` dentro do plugin.
 
 - **Erro no `/plugin marketplace add`:** confirma que está logado no Claude Code (`/login`)
 - **`/matrixcodebraker:desabrochar` não aparece:** rodar `/reload-plugins`
-- **MarkItDown não instala:** instalar Python primeiro ([python.org](https://python.org/downloads))
+- **MarkItDown/Python não instala:** cola na conversa *"instala o Python pra mim e depois a ferramenta markitdown"* — o Claude instala sozinho (winget no Windows, popup das Command Line Tools no Mac). Se ainda assim falhar: [python.org](https://python.org/downloads)
 - **Outros:** abrir issue em [github.com/ruslanhaidar/matrixcodebraker-vault/issues](https://github.com/ruslanhaidar/matrixcodebraker-vault/issues)
 
 ---

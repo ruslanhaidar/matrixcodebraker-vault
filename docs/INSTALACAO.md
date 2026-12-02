@@ -21,6 +21,8 @@ publico: cliente-final
 
 **Você precisa de:** um computador com internet (Windows ou Mac) + seu e-mail.
 
+**Ao longo do guia:** 🍎 = passo só do Mac · 🪟 = passo só do Windows. Todo o resto é igual nos dois.
+
 ---
 
 ## Passo 1 — Instalar o Claude Code (5 min)
@@ -61,7 +63,15 @@ Essa pasta vai guardar tudo que você fizer com o Claude — suas anotações, s
 
 ## Passo 4 — Colar os 3 textos de instalação (3 min)
 
-Na conversa do Claude Code, cola **um de cada vez** e espera cada um terminar antes de colar o próximo:
+**🍎 Só no Mac — antes do primeiro texto**, cola isso e espera terminar:
+
+```text
+Verifica se meu Mac tem as Command Line Tools instaladas. Se não tiver, roda xcode-select --install pra mim.
+```
+
+Vai abrir uma **janela do próprio Mac** perguntando se pode instalar — clica em **Instalar**, aceita os termos e espera concluir (5 a 10 min). Sem isso o Mac bloqueia os próximos passos. No Windows isso não existe, pode pular direto pros 3 textos.
+
+Na conversa do Claude Code, cola **um de cada vez** e espera cada um terminar antes de colar o próximo. Esses 3 textos são a **única coisa que só você pode fazer** (ele não consegue disparar esses comandos sozinho) — **todo o resto ele faz por você**: cria pasta, instala peças, organiza tudo. Você só responde as perguntas e clica em "Sim"/"Instalar" se alguma janelinha do sistema aparecer.
 
 ```text
 /plugin marketplace add ruslanhaidar/matrixcodebraker-vault
@@ -80,6 +90,8 @@ Na conversa do Claude Code, cola **um de cada vez** e espera cada um terminar an
 
 ❌ **Travou?**
 - *Erro logo no primeiro texto:* confere se você está logado (seu e-mail aparece no canto da tela?). Se não, digita `/login`.
+- *Mac: erro falando de "developer tools" logo no primeiro texto:* faltam as Command Line Tools — volta pro passo 🍎 de cima e segue a janela do Mac.
+- *O Claude te mandou baixar algo no site da Apple (Apple Developer)?* Não precisa — e ele não devia ter mandado. Cola: `roda xcode-select --install pra mim` e segue a janela do Mac.
 - *"Comando não reconhecido":* seu Claude Code pode estar desatualizado. Fecha, baixa de novo em [claude.com/claude-code](https://claude.com/claude-code) e repete.
 - *Qualquer outra coisa:* tira um **print da tela** e manda pra pessoa que te convidou.
 
@@ -109,6 +121,12 @@ Quando terminar a primeira tarefa, o Claude vai te oferecer deixar seu **caderno
 
 **P: Custa alguma coisa?**
 R: O Obsidian é grátis. O Claude Code funciona com sua conta Claude — os planos e preços atuais estão em [claude.com/pricing](https://claude.com/pricing).
+
+**P: Preciso usar o Claude Code? Já uso outro app de IA (Codex, Kimi, ChatGPT).**
+R: Seu caderno de trabalho é texto puro — qualquer programa lê depois. Mas a instalação guiada, os comandos e o acompanhamento do curso são todos no Claude Code. Se você prefere outro app, instala o Claude Code só pra esse setup — leva 5 minutos e os dois convivem no mesmo computador.
+
+**P: O Claude me mandou instalar ou abrir alguma coisa sozinha. É isso mesmo?**
+R: Quase nunca. Responde: **"você não consegue fazer isso pra mim?"** — na maioria das vezes ele consegue. Você só precisa agir em duas situações: colar um texto que o guia mandar, e clicar "Sim"/"Instalar" quando uma janelinha do Windows/Mac aparecer.
 
 **P: Preciso saber programar?**
 R: Não. Você só cola textos prontos e responde perguntas. Nunca vai ver uma linha de código.
