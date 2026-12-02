@@ -22,7 +22,9 @@ Toda skill, ramo, sugestão. Se não tira peso do seu cérebro nem te devolve te
 
 1. **[Claude Code](https://claude.com/claude-code)** instalado e logado
 
-Só isso. Python e MarkItDown (que me permitem ler PDF, Word, PowerPoint, Excel, imagem e áudio) são instalados **pela própria conversa** durante o `/desabrochar` quando necessário — você não precisa instalar nada manualmente.
+Só isso. Python e MarkItDown (que me permitem ler PDF, Word, PowerPoint, Excel, imagem e áudio) e o Node (que liga o modo caveman) são instalados **pela própria conversa** durante o `/desabrochar` quando necessário — você não precisa instalar nada manualmente.
+
+> **Vem junto:** o [caveman](https://github.com/JuliusBrussee/caveman) (de Julius Brussee, licença MIT) — modo de respostas curtas que gasta ~75% menos tokens. Instala sozinho com o plugin. Pra desligar numa conversa: "modo normal". Se você já tinha o caveman instalado à parte, remove o avulso pra não ficar duplicado: `/plugin uninstall caveman@caveman`.
 
 ### Instalação
 
@@ -148,6 +150,7 @@ Ramos vivem em `core/ramos/<ramo>/` dentro do plugin.
 - **Erro no `/plugin marketplace add`:** confirma que está logado no Claude Code (`/login`)
 - **`/matrixcodebraker:desabrochar` não aparece:** rodar `/reload-plugins`
 - **MarkItDown/Python não instala:** cola na conversa *"instala o Python pra mim e depois a ferramenta markitdown"* — o Claude instala sozinho (winget no Windows, popup das Command Line Tools no Mac). Se ainda assim falhar: [python.org](https://python.org/downloads)
+- **Aviso de erro do caveman no começo da conversa ("node" não reconhecido):** falta o Node. Cola na conversa *"instala o Node pra mim"* — na próxima conversa o caveman já liga. Se ainda assim falhar: [nodejs.org](https://nodejs.org)
 - **Outros:** abrir issue em [github.com/ruslanhaidar/matrixcodebraker-vault/issues](https://github.com/ruslanhaidar/matrixcodebraker-vault/issues)
 
 ---

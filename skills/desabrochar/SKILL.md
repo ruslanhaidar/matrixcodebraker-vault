@@ -107,6 +107,25 @@ markitdown --version
     (Se a máquina já tiver Homebrew, `brew install python@3.12` é alternativa — leigo não tem brew, não oferecer.)
   - **Fallback (só se a instalação automática falhar):** aí sim mostrar *"Preciso que você instale uma peça chamada Python: https://python.org/downloads — depois volte aqui."* **Mesmo nesse caso a entrevista NÃO trava** — seguir para as 5 perguntas normalmente e pular o pedido de material (anotar `material: pendente-python` no frontmatter pra retomar depois).
 
+#### Pre-flight — checar Node (o modo caveman, que vem junto com o plugin, precisa dele)
+
+**Por quê:** o caveman (respostas curtas, menos gasto) liga por um gancho que chama `node`. Máquina sem Node = o caveman não liga e pode aparecer um aviso de erro no começo de cada conversa. Não trava nada — mas instalar aqui evita o susto.
+
+Executar via Bash:
+```bash
+node --version
+```
+
+- **Se OK** (retorna versão): seguir, sem mencionar.
+- **Se faltar:**
+  - **Windows:** avisar em UMA linha — *"Vou instalar mais uma peça aqui — pode aparecer a janelinha do Windows de novo. É só clicar em Sim."* — e rodar:
+    ```bash
+    winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
+    ```
+  - **Mac:** pegar a versão LTS atual em `https://nodejs.org/dist/index.json` (primeiro item com `lts` preenchido), baixar `https://nodejs.org/dist/<versão>/node-<versão>.pkg` pra `/tmp` e abrir com `open /tmp/node-<versão>.pkg`. Abre o instalador do próprio Mac: avisar em UMA linha *"Vai abrir uma janela do Mac — clica em Continuar e Instalar, e me avisa quando terminar."*
+  - Depois de instalar: o caveman liga na **próxima conversa** (o gancho roda quando a conversa abre). Não pedir pra reiniciar nada agora.
+  - **Se a instalação falhar:** seguir a entrevista normalmente. Sem Node só o modo caveman fica desligado — o resto funciona.
+
 Mensagem pro cliente:
 
 ```
@@ -442,7 +461,7 @@ Conversa longa degrada o modelo: o contexto enche, ele começa a esquecer instru
 
 - **Arco máximo do D+0:** Passos 0→7 + primeira tarefa + montar-ambiente opcional. ACABOU. Não puxar assunto novo depois disso.
 - **Se a pessoa empolgar** e quiser fazer mais na mesma conversa: no máximo UMA tarefa extra, e então fechar ativamente.
-- **Fechamento ativo:** *"Fechamos por aqui — seu caderno já guardou tudo. Quando voltar, abre uma conversa NOVA e me chama: eu leio o caderno e continuo de onde a gente parou. Conversa nova = eu mais ligero, sem esquecer nada."*
+- **Fechamento ativo:** *"Fechamos por aqui — seu caderno já guardou tudo. Quando voltar, abre uma conversa NOVA e me chama: eu leio o caderno e continuo de onde a gente parou. Conversa nova = eu mais ligeiro, sem esquecer nada."*
 - NUNCA deixar a conversa do onboarding virar chat geral — é exatamente aí que nascem instrução esquecida e alucinação.
 
 ---
