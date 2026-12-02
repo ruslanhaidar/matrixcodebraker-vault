@@ -100,10 +100,20 @@ markitdown --version
       O comando ABRE um popup do macOS na tela da pessoa e retorna na hora (não espera a instalação). Avisar em UMA linha: *"Vai abrir uma janela do Mac — clica em Instalar, aceita os termos e me avisa quando terminar (5 a 10 min)."* Só continuar depois da confirmação DELA, e conferir com `xcode-select -p` de novo.
       - Se der erro tipo "already requested": o popup provavelmente já está aberto atrás das janelas — pedir pra pessoa procurar a janela do instalador.
       - **NUNCA mandar a pessoa pro site da Apple Developer** (pede Apple ID e .dmg manual — trava leigo). A rota é sempre o popup via `xcode-select --install`. (Caso real 07/08: o agente desistiu de instalar e mandou a cliente pra página da Apple — proibido.)
-    - Depois do CLT:
+    - Depois do CLT, **conferir a versão** — o `python3` que vem com as Command Line Tools é o 3.9 da Apple, e o MarkItDown exige **3.10 ou mais novo** (com 3.9 o pip falha ou puxa uma versão alfa antiga):
       ```bash
-      python3 -m pip install --user "markitdown[all]"
+      python3 -c 'import sys; print(sys.version_info >= (3, 10))'
       ```
+      - **`True`** → `python3 -m pip install --user "markitdown[all]"` e seguir.
+      - **`False`** → instalar o Python 3.12 oficial pelo instalador do próprio Mac:
+        ```bash
+        curl -L -o /tmp/python-3.12.10-macos11.pkg https://www.python.org/ftp/python/3.12.10/python-3.12.10-macos11.pkg && open /tmp/python-3.12.10-macos11.pkg
+        ```
+        Avisar em UMA linha: *"Vai abrir uma janela do Mac — clica em Continuar e Instalar (ele pede a senha do computador) e me avisa quando terminar."* Depois da confirmação dela:
+        ```bash
+        /usr/local/bin/python3.12 -m pip install --user "markitdown[all]"
+        ```
+        Daqui pra frente, nesse Mac, chamar o MarkItDown como `python3.12 -m markitdown` (funciona mesmo se o comando `markitdown` não estiver no caminho).
     (Se a máquina já tiver Homebrew, `brew install python@3.12` é alternativa — leigo não tem brew, não oferecer.)
   - **Fallback (só se a instalação automática falhar):** aí sim mostrar *"Preciso que você instale uma peça chamada Python: https://python.org/downloads — depois volte aqui."* **Mesmo nesse caso a entrevista NÃO trava** — seguir para as 5 perguntas normalmente e pular o pedido de material (anotar `material: pendente-python` no frontmatter pra retomar depois).
 
