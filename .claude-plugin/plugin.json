@@ -1,6 +1,7 @@
 {
   "name": "matrixcodebraker",
-  "version": "0.3.0",
+  "version": "0.4.0",
+  "dependencies": ["caveman"],
   "description": "Seu Jarvis offline no Claude Code. Entrevista guiada (/matrixcodebraker:desabrochar) monta um segundo cérebro local e seu: memória que te conhece de verdade, skills universais + ramos por nicho. Setup perfeito pra levar sua IA a outro nível.",
   "author": {
     "name": "Ruslan Haidar",

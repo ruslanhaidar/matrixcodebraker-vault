@@ -10,6 +10,14 @@
       "name": "matrixcodebraker",
       "source": "./",
       "description": "O cérebro humano não foi feito pra guardar tanta informação. Este setup monta a extensão dele: entrevista guiada (/desabrochar) + memória persistente + skills + ramos por nicho. Sua IA passa a te conhecer — offline, rápido, sem expor sua vida."
+    },
+    {
+      "name": "caveman",
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      },
+      "description": "Modo caveman, de Julius Brussee (licença MIT): o Claude responde curto e gasta ~75% menos tokens, sem perder o conteúdo técnico. Vem junto com o matrixcodebraker. Pra desligar numa conversa: \"modo normal\"."
     }
   ]
 }
